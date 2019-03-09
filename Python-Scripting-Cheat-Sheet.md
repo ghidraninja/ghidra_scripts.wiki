@@ -1,5 +1,8 @@
 # Ghidra Python Scripting Cheat-sheet
 
+The Python API is identical to the Java API, for which a basic documentation can be found here:
+[Ghidra API](http://ghidra.re/ghidra_docs/api/index.html) - Hosted by [GHIDRA_RE](https://twitter.com/GHIDRA_RE)
+
 ## Pre-imported globals
 
 These are available in the shell and in scripts, no need to import anything:
@@ -11,10 +14,9 @@ These are available in the shell and in scripts, no need to import anything:
 | `currentProgram` | `ghidra.program.database.ProgramDB` | The current program. |
 | `currentSelection` | `ghidra.program.util.ProgramSelection` | The currently selected instructions. |
 
-## Adding comments
+## Comments
 
 > A code unit is an interface to access both data & instructions
-
 
 Comment types:
 
@@ -25,7 +27,14 @@ Comment types:
 - `REPEATABLE_COMMENT`
 
 ```
+from ghidra.program.model.listing import CodeUnit
+
 cu = currentProgram.getListing().getCodeUnitAt(addr)
+
+# Get a comment
+cu.getComment(CodeUnit.EOL_COMMENT)
+
+# Set the comment
 cu.setComment(CodeUnit.EOL_COMMENT, "Comment text")
 ```
 
