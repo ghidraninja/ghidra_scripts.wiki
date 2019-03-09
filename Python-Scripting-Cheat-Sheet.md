@@ -14,6 +14,10 @@ These are available in the shell and in scripts, no need to import anything:
 | `currentProgram` | `ghidra.program.database.ProgramDB` | The current program. |
 | `currentSelection` | `ghidra.program.util.ProgramSelection` | The currently selected instructions. |
 
+## Important misc.
+
+`currentProgram.defaultPointerSize` - gets the pointer-size of the program (for example 32 or 64 bit)
+
 ## Comments
 
 > A code unit is an interface to access both data & instructions
